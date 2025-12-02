@@ -1,0 +1,21 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /messages/{messageId} {
+      // Allow creating new messages without authentication
+      allow create: if true;
+      
+      // Only allow reading messages if authenticated (for future admin panel)
+      allow read: if false;
+      
+      // Prevent updating or deleting messages
+      allow update, delete: if false;
+    }
+    
+    // Restrict access to all other collections
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+} 

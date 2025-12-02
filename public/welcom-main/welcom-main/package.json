@@ -1,0 +1,36 @@
+{
+  "name": "html-input-fields",
+  "version": "1.0.0",
+  "description": "",
+  "keywords": [
+    "text",
+    "html",
+    "input"
+  ],
+  "main": "src/index.js",
+  "dependencies": {
+    "@pmndrs/branding": "0.0.8",
+    "@react-three/drei": "9.78.1",
+    "@react-three/fiber": "8.13.4",
+    "@types/three": "0.153.0",
+    "react": "18.2.0",
+    "react-dom": "18.2.0",
+    "react-use-caret-position": "1.1.0",
+    "three": "0.154.0"
+  },
+  "devDependencies": {
+    "vite": "^5.0.11",
+    "@vitejs/plugin-react": "^4.2.1"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "browserslist": [
+    ">0.2%",
+    "not dead",
+    "not ie <= 11",
+    "not op_mini all"
+  ]
+}

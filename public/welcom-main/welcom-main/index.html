@@ -1,0 +1,115 @@
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+	<meta name="theme-color" content="#000000">
+	<!--
+      manifest.json provides metadata used when your web app is added to the
+      homescreen on Android. See https://developers.google.com/web/fundamentals/engage-and-retain/web-app-manifest/
+    -->
+	
+	
+	<!--
+      Notice the use of %PUBLIC_URL% in the tags above.
+      It will be replaced with the URL of the `public` folder during the build.
+      Only files inside the `public` folder can be referenced from the HTML.
+
+      Unlike "/favicon.ico" or "favicon.ico", "%PUBLIC_URL%/favicon.ico" will
+      work correctly both with client-side routing and a non-root public URL.
+      Learn how to configure a non-root public URL by running `npm run build`.
+    -->
+	<title>Welcome to My Portfolio</title>
+	<style>
+		body {
+			margin: 0;
+			padding: 0;
+			font-family: Arial, sans-serif;
+			background: linear-gradient(45deg, #2c3e50, #3498db);
+			min-height: 100vh;
+			display: flex;
+			justify-content: center;
+			align-items: center;
+			color: white;
+		}
+		.welcome-container {
+			text-align: center;
+			padding: 2rem;
+			background: rgba(255, 255, 255, 0.1);
+			backdrop-filter: blur(10px);
+			border-radius: 20px;
+			box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+			max-width: 600px;
+			width: 90%;
+		}
+		.countdown {
+			font-size: 1.5rem;
+			margin-top: 1.5rem;
+			font-weight: bold;
+			color: #f39c12;
+		}
+		.loader {
+			width: 100%;
+			height: 6px;
+			background-color: rgba(255, 255, 255, 0.2);
+			border-radius: 3px;
+			margin-top: 1rem;
+			overflow: hidden;
+		}
+		.loader-bar {
+			height: 100%;
+			width: 0%;
+			background: linear-gradient(45deg, #e74c3c, #f39c12);
+			border-radius: 3px;
+			transition: width 5s linear;
+		}
+	</style>
+	<script>
+		window.onload = function() {
+			// Set the redirect URL
+			const redirectUrl = '../dp-port/index.html';
+			
+			// Set countdown time (in seconds)
+			let timeLeft = 5;
+			
+			// Start the progress bar animation
+			const loaderBar = document.getElementById('loader-bar');
+			loaderBar.style.width = '100%';
+			
+			// Update countdown timer every second
+			const countdownElement = document.getElementById('countdown');
+			const timer = setInterval(function() {
+				timeLeft--;
+				countdownElement.textContent = `Redirecting in ${timeLeft} seconds...`;
+				
+				if (timeLeft <= 0) {
+					clearInterval(timer);
+					window.location.href = redirectUrl;
+				}
+			}, 1000);
+		};
+	</script>
+</head>
+
+<body>
+	<noscript>
+		You need to enable JavaScript to run this app.
+	</noscript>
+	<div class="welcome-container">
+		<h1>Welcome!</h1>
+		<p>I'm excited to share my journey and work with you. You'll be automatically redirected to my portfolio in a few seconds.</p>
+		<div class="loader">
+			<div id="loader-bar" class="loader-bar"></div>
+		</div>
+		<div id="countdown" class="countdown">Redirecting in 5 seconds...</div>
+	</div>
+	<div id="root"></div>
+	<!--
+      This HTML file is a template.
+      If you open it directly in the browser, you will see an empty page.
+
+      You can add webfonts, meta tags, or analytics to this file.
+      The build step will place the bundled scripts into the <body> tag.
+
+      To begin the development, run `npm start` or `yarn start`.
+      To create a production bundle, use `npm run build` or `yarn build`.
+    -->
+</body>

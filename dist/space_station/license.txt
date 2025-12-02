@@ -1,0 +1,7 @@
+Model Information:
+* title:	Space Station
+* source:	Custom model for portfolio
+* author:	Portfolio Project
+* license:	CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+
+This work is based on "Space Station" (https://sketchfab.com/3d-models/space-station) by Portfolio Project (https://sketchfab.com/portfolio) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/) 
